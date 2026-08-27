@@ -46,14 +46,14 @@ You can bind this script to a key combination to quickly swap contents.
 Add the following to your `hyprland.conf`, adjusting the path to where you saved the script:
 
 ```ini
-# Example: Swap current workspace with Workspace 1-5 using Super+Alt+[1-5]
+# Example: Swap current workspace with Workspace 1-5 using Super+Alt+CTRL+[1-5]
 
-bind = $mainMod ALT, 1, exec, /path/to/HyprWSwapper/swap_workspaces.sh 1
-bind = $mainMod ALT, 2, exec, /path/to/HyprWSwapper/swap_workspaces.sh 2
-bind = $mainMod ALT, 3, exec, /path/to/HyprWSwapper/swap_workspaces.sh 3
-bind = $mainMod ALT, 4, exec, /path/to/HyprWSwapper/swap_workspaces.sh 4
-bind = $mainMod ALT, 5, exec, /path/to/HyprWSwapper/swap_workspaces.sh 5
-```
+hl.bind(mainMod .. " + " .. "ALT" .. " + " .. "CTRL" .. " + " .. 1, hl.dsp.exec_cmd("~/.config/hypr/scripts/hyprswapper/swap_workspace.sh 1"))
+hl.bind(mainMod .. " + " .. "ALT" .. " + " .. "CTRL" .. " + " .. 2, hl.dsp.exec_cmd("~/.config/hypr/scripts/hyprswapper/swap_workspace.sh 2"))
+hl.bind(mainMod .. " + " .. "ALT" .. " + " .. "CTRL" .. " + " .. 3, hl.dsp.exec_cmd("~/.config/hypr/scripts/hyprswapper/swap_workspace.sh 3"))
+hl.bind(mainMod .. " + " .. "ALT" .. " + " .. "CTRL" .. " + " .. 4, hl.dsp.exec_cmd("~/.config/hypr/scripts/hyprswapper/swap_workspace.sh 4"))
+hl.bind(mainMod .. " + " .. "ALT" .. " + " .. "CTRL" .. " + " .. 5, hl.dsp.exec_cmd("~/.config/hypr/scripts/hyprswapper/swap_workspace.sh 5"))
+
 
 ## How it works
 
