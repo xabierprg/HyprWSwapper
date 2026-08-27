@@ -18,7 +18,7 @@ if [ "$CURRENT_WS" == "$TARGET_WS" ]; then
 fi
 
 # 2. Get all clients JSON
-CLIENTS_JSON=$(hyprctl clients -j)
+CLIENTS_JSON=$(hyprctl clients -j) 
 
 # 3. Init dispatch command string
 DISPATCH_CMDS=""
