@@ -1,8 +1,8 @@
 # HyprSwapper
 
-A lightweight Bash script for Hyprland that swaps all windows (clients) between the current workspace and a specified target workspace.
+A lightweight bash script for Hyprland that swaps all windows (clients) between the current workspace and a specified target workspace.
 
-It utilizes `hyprctl --batch` to ensure the operation happens almost instantaneously, moving windows silently to minimize visual clutter during the swap.
+It uses `hyprctl eval` to ensure the operation happens almost instantaneously, moving windows silently to minimize visual clutter during the swap.
 
 ## Dependencies
 
@@ -21,15 +21,15 @@ sudo pacman -S jq libnotify
 ## Installation
 
 1.  Clone this repository:
-    ```bash
-    git clone https://github.com/xabierprg/HyprWSwapper.git
-    cd HyprWSwapper
-    ```
+```bash
+git clone https://github.com/xabierprg/HyprWSwapper.git
+cd HyprWSwapper
+```
 
 2.  Make the script executable:
-    ```bash
-    chmod +x swap_workspaces.sh
-    ```
+```bash
+chmod +x swap_workspaces.sh
+```
 
 ## Usage
 
@@ -53,15 +53,4 @@ hl.bind(mainMod .. " + " .. "ALT" .. " + " .. "CTRL" .. " + " .. 2, hl.dsp.exec_
 hl.bind(mainMod .. " + " .. "ALT" .. " + " .. "CTRL" .. " + " .. 3, hl.dsp.exec_cmd("~/.config/hypr/scripts/hyprswapper/swap_workspace.sh 3"))
 hl.bind(mainMod .. " + " .. "ALT" .. " + " .. "CTRL" .. " + " .. 4, hl.dsp.exec_cmd("~/.config/hypr/scripts/hyprswapper/swap_workspace.sh 4"))
 hl.bind(mainMod .. " + " .. "ALT" .. " + " .. "CTRL" .. " + " .. 5, hl.dsp.exec_cmd("~/.config/hypr/scripts/hyprswapper/swap_workspace.sh 5"))
-
-
-## How it works
-
-1.  **Validation:** Checks if a target workspace argument is provided.
-2.  **Identification:** Gets the current active workspace ID.
-3.  **Data Retrieval:** Fetches all open clients using `hyprctl clients -j`.
-4.  **Batch Preparation:**
-    * Filters clients on the **Current** workspace and queues a move to **Target**.
-    * Filters clients on the **Target** workspace and queues a move to **Current**.
-    * Queues a focus switch to the **Target** workspace.
-5.  **Execution:** Executes all queued commands in a single batch via `hyprctl --batch` for atomic performance.
+```
